@@ -1,5 +1,5 @@
 // Simpan tampilan saja (bukan data keuangan) supaya aplikasi cepat terbuka.
-var CACHE = 'keu-v4';
+var CACHE = 'keu-v5';
 var FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); })); self.skipWaiting(); });
 self.addEventListener('activate', function (e) {
