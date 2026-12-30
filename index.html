@@ -110,14 +110,20 @@
       <div id="kat"></div>
     </div>
 
-    <div class="card">
-      <h2>Saldo per wallet</h2>
-      <div id="wallet"></div>
+    <div class="card lipat" id="lipWallet">
+      <button class="liphead press" type="button" aria-expanded="false" aria-controls="walletBox">
+        <span><span class="h2">Saldo per wallet</span><span id="walletRingkas" class="muted small ringkas"></span></span>
+        <span class="chev2" aria-hidden="true">›</span>
+      </button>
+      <div class="lipisi" id="walletBox"><div><div id="wallet"></div></div></div>
     </div>
 
-    <div class="card">
-      <h2>Transaksi terakhir</h2>
-      <div id="akhir"></div>
+    <div class="card lipat" id="lipAkhir">
+      <button class="liphead press" type="button" aria-expanded="false" aria-controls="akhirBox">
+        <span><span class="h2">Transaksi terakhir</span><span id="akhirRingkas" class="muted small ringkas"></span></span>
+        <span class="chev2" aria-hidden="true">›</span>
+      </button>
+      <div class="lipisi" id="akhirBox"><div><div id="akhir"></div></div></div>
     </div>
 
     <p class="foot"><button id="reset" class="link">Ganti link</button></p>
@@ -148,8 +154,8 @@
     <div id="blnBox" class="slidebox">
       <div class="grid3">
         <div class="card stat"><p class="muted small">P&amp;L bulan ini</p><p id="mPnl" class="mid"></p></div>
-        <div class="card stat"><p class="muted small">Hari naik / turun</p><p id="mHari" class="mid"></p></div>
-        <div class="card stat"><p class="muted small">Perubahan aset</p><p id="mUbah" class="mid"></p></div>
+        <div class="card stat"><p class="muted small">Naik / turun</p><p id="mHari" class="mid"></p></div>
+        <div class="card stat"><p class="muted small">Perubahan</p><p id="mUbah" class="mid"></p></div>
       </div>
 
       <div class="card">

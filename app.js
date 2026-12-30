@@ -72,6 +72,7 @@
     if (state.bulanIdx < 0 || state.bulanIdx >= d.bulan.length) state.bulanIdx = d.bulan.length - 1;
     renderChips(); renderSaldo(); renderBulan(); renderAnalitik(); renderChart(); renderPeriode(); renderKat(); renderWallet(); renderAkhir();
     renderAsetMini(); if (state.asetTerbuka) renderAset(false);
+    if (!render.sudah) { render.sudah = true; masukBergantian(); }
   }
 
   function renderChips() {
@@ -285,16 +286,21 @@
 
   function renderWallet() {
     var box = $('wallet'); box.innerHTML = '';
-    state.data.saldo.forEach(function (w) {
-      var r = el('div', 'row'); r.appendChild(el('span', '', w.nama));
+    var isi = state.data.saldo.filter(function (w) { return w.saldo; }).length;
+    $('walletRingkas').textContent = state.data.saldo.length + ' wallet · ' + isi + ' berisi · ' + rp(state.data.total);
+    state.data.saldo.forEach(function (w, i) {
+      var r = el('div', 'row'); r.style.setProperty('--i', i); r.appendChild(el('span', '', w.nama));
       r.appendChild(el('span', 'v' + (w.saldo < 0 ? ' neg' : ''), rp(w.saldo))); box.appendChild(r);
     });
   }
 
   function renderAkhir() {
     var box = $('akhir'); box.innerHTML = '';
-    state.data.akhir.forEach(function (t) {
+    var a0 = state.data.akhir[0];
+    $('akhirRingkas').textContent = state.data.akhir.length + ' transaksi' + (a0 ? ' · terbaru ' + tglPendek(a0.tgl) + ' ' + (a0.desk || a0.tipe) : '');
+    state.data.akhir.forEach(function (t, i) {
       var r = el('div', 'tx'), kiri = el('div');
+      r.style.setProperty('--i', i);
       kiri.style.minWidth = '0';
       kiri.appendChild(el('div', 'd', t.desk || t.tipe));
       var meta = tglPendek(t.tgl) + ' · ' + (t.kat || (t.tipe === 'Pindah Wallet' ? 'Pindah wallet' : 'belum dikategorikan')) + ' · ' + t.wal + (t.ke ? ' → ' + t.ke : '');
@@ -305,6 +311,16 @@
     });
   }
 
+
+  function masukBergantian() {
+    if (kurangGerak) return;
+    var n = 0;
+    Array.prototype.forEach.call(document.querySelectorAll('#main > .card, #main > .grid3, #main > .grid2, #main > button.card, #main > nav'), function (e) {
+      if (e.hidden) return;
+      e.style.setProperty('--d', (n++ * 55) + 'ms'); e.classList.remove('naik'); void e.offsetWidth; e.classList.add('naik');
+      e.addEventListener('animationend', function lepas(ev) { if (ev.target === e) { e.classList.remove('naik'); e.removeEventListener('animationend', lepas); } });
+    });
+  }
 
   // ================= Pertumbuhan aset =================
   var BLN_PANJANG = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
@@ -549,6 +565,21 @@
   $('tblToggle').addEventListener('click', function () { state.tabel = !state.tabel; renderChart(); });
   $('saldoTblToggle').addEventListener('click', function () { state.saldoTabel = !state.saldoTabel; renderSaldo(); });
   $('asetCard').addEventListener('click', function () { bukaAset(false); });
+  // Kartu lipat: tertutup bawaan, ingat pilihan terakhir.
+  ['lipWallet', 'lipAkhir'].forEach(function (id) {
+    var c = $(id), b = c.querySelector('.liphead'), key = 'keu.' + id;
+    function set(buka, anim) {
+      c.classList.toggle('buka', buka); b.setAttribute('aria-expanded', buka ? 'true' : 'false');
+      if (buka && anim) { c.classList.remove('animasi'); void c.offsetWidth; c.classList.add('animasi'); }
+    }
+    var simpan = null; try { simpan = localStorage.getItem(key); } catch (e) {}
+    set(simpan === '1', false);
+    b.addEventListener('click', function () {
+      var buka = !c.classList.contains('buka'); set(buka, true);
+      try { localStorage.setItem(key, buka ? '1' : '0'); } catch (e) {}
+      if (buka && !kurangGerak) setTimeout(function () { c.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 180);
+    });
+  });
   $('asetBack').addEventListener('click', function () { if (history.state && history.state.v === 'aset') history.back(); else tutupAset(); });
   $('blnPrev').addEventListener('click', function () { pindahBulan(-1); });
   $('blnNext').addEventListener('click', function () { pindahBulan(1); });

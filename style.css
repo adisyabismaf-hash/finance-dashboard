@@ -164,3 +164,38 @@ th:first-child, td:first-child { text-align: left; }
   .view, #main, #main.mundur, .press { transition: none; }
   .slidebox.kiri, .slidebox.kanan, .cal button, .caldetail, .komp .bar i, .chart .gambar { animation: none; opacity: 1; transform: none; stroke-dashoffset: 0; }
 }
+
+/* ---- Rapikan kotak halaman aset ---- */
+.monthnav { margin: 6px 0 12px; }
+.slidebox > .grid3 { margin-bottom: 12px; }
+.grid3 .stat { min-width: 0; display: flex; flex-direction: column; justify-content: space-between; min-height: 64px; }
+.grid3 .stat p.small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.grid3 .stat .mid { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.split { gap: 6px 14px; }
+.split > span { white-space: nowrap; }
+
+/* ---- Kartu lipat (saldo per wallet, transaksi terakhir) ---- */
+.lipat { padding: 0; overflow: hidden; }
+.liphead { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px; border: 0;
+  background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.liphead > span:first-child { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.liphead .h2 { font-size: 15px; font-weight: 600; }
+.ringkas { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chev2 { font-size: 24px; line-height: 1; color: var(--text-secondary); transform: rotate(90deg); transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+.lipat.buka .chev2 { transform: rotate(-90deg); }
+.lipisi { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s cubic-bezier(.2,.8,.2,1); }
+.lipisi > div { overflow: hidden; min-height: 0; }
+.lipisi > div > div { padding: 0 14px 6px; opacity: 0; transform: translateY(-6px); transition: opacity .25s ease, transform .3s cubic-bezier(.2,.8,.2,1); }
+.lipat.buka .lipisi { grid-template-rows: 1fr; }
+.lipat.buka .lipisi > div > div { opacity: 1; transform: none; transition-delay: .06s; }
+.lipat.animasi .row, .lipat.animasi .tx { animation: barisMasuk .38s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 35ms + 80ms); }
+@keyframes barisMasuk { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
+
+/* ---- Kartu halaman utama masuk bergantian ---- */
+.naik { animation: kartuNaik .45s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--d, 0ms); }
+@keyframes kartuNaik { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .chev2, .lipisi, .lipisi > div > div { transition: none; }
+  .lipat.animasi .row, .lipat.animasi .tx, .naik { animation: none; }
+}
