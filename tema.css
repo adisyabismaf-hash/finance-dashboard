@@ -1,0 +1,76 @@
+/* ===== Tema glass + foto luar angkasa =====
+   Kartu kaca buram di atas foto asli NASA. */
+:root {
+  --bg: #e7edfb;
+  --surface-1: rgba(255, 255, 255, .58); --surface-2: rgba(30, 50, 110, .07); --border: rgba(255, 255, 255, .75);
+  --kaca-bayang: 0 8px 24px rgba(40, 60, 120, .10);
+  --kaca-blur: blur(18px) saturate(160%);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #04050a;
+    --surface-1: rgba(22, 26, 44, .52); --surface-2: rgba(255, 255, 255, .07); --border: rgba(255, 255, 255, .11);
+    --kaca-bayang: 0 8px 28px rgba(0, 0, 0, .45);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #04050a;
+  --surface-1: rgba(22, 26, 44, .52); --surface-2: rgba(255, 255, 255, .07); --border: rgba(255, 255, 255, .11);
+  --kaca-bayang: 0 8px 28px rgba(0, 0, 0, .45);
+}
+
+html, body { background: var(--bg); }
+/* Foto asli, domain publik:
+   gelap = "Cosmic Cliffs" Nebula Carina, James Webb (NASA, ESA, CSA, STScI)
+   terang = awan di atas samudra, foto astronot ISS (NASA) */
+.langit { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background: #9fb6d3; }
+.langit .foto { position: absolute; inset: -4%; background-size: cover; background-position: 50% 50%;
+  background-image: url("https://images-assets.nasa.gov/image/iss036e025673/iss036e025673~large.jpg");
+  animation: kenburns 45s ease-in-out infinite alternate; will-change: transform; }
+.langit .lapis { position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .35), rgba(255, 255, 255, .10) 45%, rgba(255, 255, 255, .35)); }
+@keyframes kenburns { from { transform: scale(1) translate(0, 0); } to { transform: scale(1.08) translate(-1.5%, 1%); } }
+:root { --surface-1: rgba(255, 255, 255, .55); --kaca-blur: blur(12px) saturate(150%); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --surface-1: rgba(8, 10, 20, .40); --border: rgba(255, 255, 255, .14); --kaca-blur: blur(10px) saturate(140%); }
+  :root:not([data-theme="light"]) .langit { background: #000; }
+  :root:not([data-theme="light"]) .langit .foto { background-image: url("https://images-assets.nasa.gov/image/carina_nebula/carina_nebula~large.jpg"); background-position: 40% 50%; }
+  :root:not([data-theme="light"]) .langit .lapis { background: linear-gradient(180deg, rgba(0, 0, 0, .30), rgba(0, 0, 0, .10) 40%, rgba(0, 0, 0, .55)); }
+}
+:root[data-theme="dark"] { --surface-1: rgba(8, 10, 20, .40); --border: rgba(255, 255, 255, .14); --kaca-blur: blur(10px) saturate(140%); }
+:root[data-theme="dark"] .langit { background: #000; }
+:root[data-theme="dark"] .langit .foto { background-image: url("https://images-assets.nasa.gov/image/carina_nebula/carina_nebula~large.jpg"); background-position: 40% 50%; }
+:root[data-theme="dark"] .langit .lapis { background: linear-gradient(180deg, rgba(0, 0, 0, .30), rgba(0, 0, 0, .10) 40%, rgba(0, 0, 0, .55)); }
+/* teks kecil di atas foto tetap terbaca */
+header .sub, .top .sub, #main > header p { text-shadow: 0 1px 3px rgba(0, 0, 0, .45); }
+
+/* konten di atas langit */
+main, #setup { position: relative; z-index: 1; }
+.view { background: transparent; }
+#main.mundur { opacity: 0; }
+
+/* kaca buram */
+.card, button.icon, .chips button, .note, .seg, .tip { -webkit-backdrop-filter: var(--kaca-blur); backdrop-filter: var(--kaca-blur); }
+.card { box-shadow: var(--kaca-bayang); border-radius: 18px; }
+.card::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 40%); }
+.note { background: var(--surface-1); border: 1px solid var(--border); }
+.grid3 .card, .grid2 .card { border-radius: 14px; }
+.chips button.on { -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* animasi lebih terasa */
+.naik { animation: kartuNaik .6s cubic-bezier(.2, .8, .2, 1) both; animation-delay: var(--d, 0ms); }
+@keyframes kartuNaik { from { opacity: 0; transform: translateY(26px) scale(.97); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+.lipat.animasi .row, .lipat.animasi .tx { animation: barisMasuk .45s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 45ms + 90ms); }
+@keyframes barisMasuk { from { opacity: 0; transform: translateX(-18px); } to { opacity: 1; transform: none; } }
+.press:active, .chips button:active, button.icon:active { transform: scale(.95); transition: transform .1s; }
+
+/* HP dengan "Kurangi Gerakan": tetap ada transisi pudar, tanpa gerak */
+@media (prefers-reduced-motion: reduce) {
+  .naik { animation: pudar .5s ease both; animation-delay: var(--d, 0ms); }
+  .lipat.animasi .row, .lipat.animasi .tx { animation: pudar .35s ease both; animation-delay: calc(var(--i, 0) * 40ms); }
+  .langit .foto { animation: none; }
+}
+@keyframes pudar { from { opacity: 0; } to { opacity: 1; } }
+
+.foot.kredit { font-size: 11px; color: var(--text-secondary); opacity: .8; text-shadow: 0 1px 3px rgba(0, 0, 0, .45); }
