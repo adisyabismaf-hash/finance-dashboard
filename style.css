@@ -1,3 +1,4 @@
+[hidden] { display: none !important; }
 :root {
   color-scheme: light;
   --bg: #f6f6f4; --surface-1: #ffffff; --surface-2: #efefec; --border: #e2e2de;
@@ -104,3 +105,62 @@ th:first-child, td:first-child { text-align: left; }
 #setup textarea { width: 100%; margin: 14px 0 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-1);
   color: var(--text-primary); padding: 10px; font: 13px/1.4 ui-monospace, Menlo, monospace; }
 #setup button[type=submit] { width: 100%; padding: 12px; border-radius: 10px; border: none; background: var(--series-1); color: #fff; font-weight: 600; }
+
+/* ---- Pertumbuhan aset ---- */
+.press { transition: transform .12s ease, opacity .12s ease; -webkit-tap-highlight-color: transparent; }
+.press:active { transform: scale(.97); opacity: .85; }
+.asetcard { width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; color: inherit; font: inherit; cursor: pointer; }
+.asetcard > div { flex: 1; min-width: 0; }
+.big2 { font-size: 20px; }
+.asetcard .spark { width: 84px; height: 32px; flex: none; overflow: visible; }
+.asetcard .spark path { fill: none; stroke: var(--series-1); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.chev { font-size: 26px; color: var(--text-secondary); line-height: 1; }
+.up2 { color: var(--good); } .down2 { color: var(--bad); }
+.split { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--text-secondary); margin-top: 8px; }
+.split b { color: var(--text-primary); font-weight: 600; font-variant-numeric: tabular-nums; }
+.view { position: fixed; inset: 0; z-index: 20; background: var(--bg); overflow-y: auto; -webkit-overflow-scrolling: touch;
+  transform: translateX(100%); transition: transform .32s cubic-bezier(.2,.8,.2,1); }
+.view.open { transform: translateX(0); }
+.viewin { max-width: 640px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 24px); }
+#main.mundur { transform: translateX(-18%); opacity: .4; transition: transform .32s cubic-bezier(.2,.8,.2,1), opacity .32s; }
+#main { transition: transform .32s cubic-bezier(.2,.8,.2,1), opacity .32s; }
+.ttl { flex: 1; text-align: center; } .ttl h1 { font-size: 18px; }
+.monthnav { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 8px; }
+.blnlabel { font-size: 16px; font-weight: 600; color: var(--text-primary); padding: 6px 12px; }
+.slidebox { position: relative; }
+.slidebox.kiri { animation: masukKiri .3s cubic-bezier(.2,.8,.2,1); }
+.slidebox.kanan { animation: masukKanan .3s cubic-bezier(.2,.8,.2,1); }
+@keyframes masukKiri { from { transform: translateX(-28px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes masukKanan { from { transform: translateX(28px); opacity: 0; } to { transform: none; opacity: 1; } }
+.cal-head, .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cal-head span { font-size: 11px; color: var(--text-secondary); text-align: center; padding-bottom: 4px; }
+.cal button { aspect-ratio: 1 / 1.05; border: none; border-radius: 8px; background: var(--surface-2); color: var(--text-primary);
+  font: inherit; padding: 3px 2px; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  opacity: 0; transform: scale(.85); animation: selMuncul .32s cubic-bezier(.2,.8,.2,1) forwards; }
+.cal button .tg { font-size: 11px; font-weight: 600; }
+.cal button .pv { font-size: 9px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cal button.kosong { background: transparent; visibility: hidden; animation: none; }
+.cal button.tanpa { background: transparent; border: 1px dashed var(--border); color: var(--text-secondary); }
+.cal button.pilih { outline: 2px solid var(--text-primary); outline-offset: 1px; }
+.cal button.hariini .tg { text-decoration: underline; }
+@keyframes selMuncul { to { opacity: 1; transform: none; } }
+.caldetail { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); font-size: 13px; animation: popMuncul .25s cubic-bezier(.2,.8,.2,1); }
+.caldetail .row { padding: 4px 0; border: none; }
+@keyframes popMuncul { from { opacity: 0; transform: translateY(6px) scale(.98); } to { opacity: 1; transform: none; } }
+.sw.sg { background: var(--good); } .sw.sr { background: var(--bad); }
+.komp { padding: 8px 0; border-bottom: 1px solid var(--border); }
+.komp:last-of-type { border-bottom: none; }
+.komp .lbl { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
+.komp .sub { font-size: 12px; color: var(--text-secondary); display: flex; justify-content: space-between; gap: 8px; }
+.komp .bar { margin-top: 6px; }
+.komp .bar i { transform-origin: left; animation: barTumbuh .6s cubic-bezier(.2,.8,.2,1); }
+@keyframes barTumbuh { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.pad2 { padding-top: 10px; }
+.chart .line2 { fill: none; stroke: var(--series-1); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .area2 { fill: var(--series-1); opacity: .10; }
+.chart .gambar { stroke-dasharray: var(--pj); stroke-dashoffset: var(--pj); animation: gambarGaris .9s cubic-bezier(.4,0,.2,1) forwards; }
+@keyframes gambarGaris { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .view, #main, #main.mundur, .press { transition: none; }
+  .slidebox.kiri, .slidebox.kanan, .cal button, .caldetail, .komp .bar i, .chart .gambar { animation: none; opacity: 1; transform: none; stroke-dashoffset: 0; }
+}

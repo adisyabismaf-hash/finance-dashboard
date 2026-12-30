@@ -49,6 +49,16 @@
       <p id="kas" class="muted small"></p>
     </div>
 
+    <button id="asetCard" class="card asetcard press" type="button" aria-label="Buka pertumbuhan aset" hidden>
+      <div>
+        <p class="muted small">Total aset (rekening + kripto &amp; DeFi)</p>
+        <p id="asetTotalMini" class="mid big2"></p>
+        <p id="asetPnlMini" class="small"></p>
+      </div>
+      <svg class="spark" id="asetSpark" viewBox="0 0 100 32" aria-hidden="true"></svg>
+      <span class="chev" aria-hidden="true">›</span>
+    </button>
+
     <p id="belum" class="note" hidden></p>
 
     <div class="card">
@@ -113,6 +123,57 @@
     <p class="foot"><button id="reset" class="link">Ganti link</button></p>
   </section>
 </main>
+<section id="asetView" class="view" aria-hidden="true" hidden>
+  <div class="viewin">
+    <header class="top">
+      <button id="asetBack" class="icon press" aria-label="Kembali">‹</button>
+      <div class="ttl"><h1>Pertumbuhan aset</h1><p id="asetStamp" class="muted small"></p></div>
+      <span style="width:40px"></span>
+    </header>
+
+    <div class="card hero">
+      <p class="muted small">Total aset sekarang</p>
+      <p id="asetTotal" class="big"></p>
+      <p id="asetHariIni" class="small"></p>
+      <div class="split"><span><i class="sw s1"></i>Rekening <b id="asetRupiah"></b></span><span><i class="sw s2"></i>Kripto &amp; DeFi <b id="asetLain"></b></span></div>
+    </div>
+
+    <div class="monthnav">
+      <button id="blnPrev" class="icon press" aria-label="Bulan sebelumnya">‹</button>
+      <button id="blnLabel" class="link press blnlabel" aria-label="Pilih bulan"></button>
+      <button id="blnNext" class="icon press" aria-label="Bulan berikutnya">›</button>
+    </div>
+    <nav id="blnList" class="chips" hidden aria-label="Daftar bulan"></nav>
+
+    <div id="blnBox" class="slidebox">
+      <div class="grid3">
+        <div class="card stat"><p class="muted small">P&amp;L bulan ini</p><p id="mPnl" class="mid"></p></div>
+        <div class="card stat"><p class="muted small">Hari naik / turun</p><p id="mHari" class="mid"></p></div>
+        <div class="card stat"><p class="muted small">Perubahan aset</p><p id="mUbah" class="mid"></p></div>
+      </div>
+
+      <div class="card">
+        <div class="cardhead"><h2>Total aset per hari</h2><button id="asetTblToggle" class="link">Tabel</button></div>
+        <div id="asetChart" class="chart"></div>
+        <div id="asetTbl" hidden></div>
+        <div id="asetTip" class="tip" hidden></div>
+      </div>
+
+      <div class="card">
+        <div class="cardhead"><h2>Kalender P&amp;L</h2><span class="legend"><span><i class="sw sg"></i>naik</span><span><i class="sw sr"></i>turun</span></span></div>
+        <div class="cal-head"><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span></div>
+        <div id="cal" class="cal"></div>
+        <div id="calDetail" class="caldetail" hidden></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Komposisi aset</h2>
+      <div id="komposisi"></div>
+      <p class="muted small pad2">P&amp;L = perubahan harga aset yang kamu pegang. Uang masuk/keluar dan beli/jual tidak dihitung sebagai P&amp;L. Ubah jumlah koin lewat <code>/aset</code> di Telegram.</p>
+    </div>
+  </div>
+</section>
 <script src="app.js"></script>
 </body>
 </html>
