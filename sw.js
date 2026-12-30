@@ -1,5 +1,5 @@
 // Simpan tampilan saja (bukan data keuangan) supaya aplikasi cepat terbuka.
-var CACHE = 'keu-v5';
+var CACHE = 'keu-v6';
 var FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); })); self.skipWaiting(); });
 self.addEventListener('activate', function (e) {
@@ -9,7 +9,8 @@ self.addEventListener('activate', function (e) {
 self.addEventListener('fetch', function (e) {
   var u = new URL(e.request.url);
   if (u.origin !== location.origin || e.request.method !== 'GET') return;   // data dari Google tidak di-cache
-  e.respondWith(fetch(e.request).then(function (r) {
+  // no-cache: selalu tanya server (GitHub Pages menyimpan file 10 menit di cache browser).
+  e.respondWith(fetch(e.request, { cache: 'no-cache' }).then(function (r) {
     var c = r.clone(); caches.open(CACHE).then(function (ca) { ca.put(e.request, c); }); return r;
   }).catch(function () { return caches.match(e.request); }));
 });

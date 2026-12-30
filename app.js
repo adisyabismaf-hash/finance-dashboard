@@ -288,9 +288,13 @@
     var box = $('wallet'); box.innerHTML = '';
     var isi = state.data.saldo.filter(function (w) { return w.saldo; }).length;
     $('walletRingkas').textContent = state.data.saldo.length + ' wallet · ' + isi + ' berisi · ' + rp(state.data.total);
+    var utangKK = state.data.aset && state.data.aset.sekarang ? state.data.aset.sekarang.utang || 0 : 0;
     state.data.saldo.forEach(function (w, i) {
-      var r = el('div', 'row'); r.style.setProperty('--i', i); r.appendChild(el('span', '', w.nama));
-      r.appendChild(el('span', 'v' + (w.saldo < 0 ? ' neg' : ''), rp(w.saldo))); box.appendChild(r);
+      var r = el('div', 'row'); r.style.setProperty('--i', i);
+      var kk = utangKK && /kartu kredit/i.test(w.nama) && !w.saldo;
+      r.appendChild(el('span', '', w.nama + (kk ? ' (tagihan)' : '')));
+      var nilai = kk ? utangKK : w.saldo;
+      r.appendChild(el('span', 'v' + (nilai < 0 ? ' neg' : ''), (nilai < 0 ? '−' : '') + rp(Math.abs(nilai)))); box.appendChild(r);
     });
   }
 
@@ -620,5 +624,12 @@
   if (dariLink) { setCfg(dariLink); history.replaceState(null, '', location.pathname); }
   try { state.data = JSON.parse(localStorage.getItem(LS_DATA) || 'null'); } catch (e) { state.data = null; }
   if (!getCfg()) tampil('setup'); else { if (state.data) render(); muat(); }
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+  if ('serviceWorker' in navigator) {
+    // Versi baru terpasang -> muat ulang sekali supaya tampilan langsung yang terbaru.
+    var adaSw = !!navigator.serviceWorker.controller, sudahMuat = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (!adaSw || sudahMuat) return; sudahMuat = true; location.reload();
+    });
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) { reg.update(); }).catch(function () {});
+  }
 })();
