@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">
+<script>try{var t=localStorage.getItem('keu.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Keuangan">
+<meta name="robots" content="noindex, nofollow">
+<title>Keuangan</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <section id="setup" hidden>
+    <h1>Keuangan</h1>
+    <p class="muted">Tempel link dari Google Sheet <b>Keuangan Bot</b>, menu <b>🤖 Bot &gt; Link dashboard (aplikasi HP)</b>.</p>
+    <form id="setupForm">
+      <textarea id="setupLink" rows="4" placeholder="https://adisyabismaf-hash.github.io/finance-dashboard/#api=...&amp;dk=..." autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+      <button type="submit">Simpan</button>
+      <p id="setupErr" class="err" hidden></p>
+    </form>
+  </section>
+
+  <section id="main" hidden>
+    <header class="top">
+      <div>
+        <h1>Keuangan</h1>
+        <p id="stamp" class="muted small"></p>
+      </div>
+      <div class="top-btns">
+        <button id="theme" class="icon" aria-label="Ganti mode terang/gelap"></button>
+        <button id="refresh" class="icon" aria-label="Muat ulang data">↻</button>
+      </div>
+    </header>
+
+    <p id="err" class="err" hidden></p>
+
+    <div class="card hero">
+      <p class="muted small">Total saldo semua wallet</p>
+      <p id="total" class="big"></p>
+      <p id="kas" class="muted small"></p>
+    </div>
+
+    <p id="belum" class="note" hidden></p>
+
+    <div class="card">
+      <div class="cardhead">
+        <h2>Saldo 6 bulan terakhir</h2>
+        <button id="saldoTblToggle" class="link">Tabel</button>
+      </div>
+      <div id="saldoChart" class="chart"></div>
+      <div id="saldoTbl" hidden></div>
+      <div id="saldoTip" class="tip" hidden></div>
+    </div>
+
+    <nav id="bulanChips" class="chips" aria-label="Pilih bulan"></nav>
+
+    <div class="grid3">
+      <div class="card stat"><p class="muted small">Masuk</p><p id="sMasuk" class="mid"></p></div>
+      <div class="card stat"><p class="muted small">Keluar</p><p id="sKeluar" class="mid"></p></div>
+      <div class="card stat"><p class="muted small">Bersih</p><p id="sBersih" class="mid"></p></div>
+    </div>
+    <p id="tfInfo" class="muted small pad"></p>
+
+    <div class="grid2">
+      <div class="card stat"><p class="muted small">Rata-rata keluar</p><p id="aRata" class="mid"></p><p id="aRataK" class="muted small"></p></div>
+      <div class="card stat"><p class="muted small">Tingkat simpan</p><p id="aSimpan" class="mid"></p><p id="aSimpanK" class="muted small"></p></div>
+      <div class="card stat"><p class="muted small">Pengeluaran paling naik</p><p id="aNaik" class="mid"></p><p id="aNaikK" class="muted small"></p></div>
+      <div class="card stat"><p class="muted small">Belum berkategori</p><p id="aBelum" class="mid"></p><p id="aBelumK" class="muted small"></p></div>
+    </div>
+
+    <div class="card">
+      <div class="cardhead">
+        <h2>Masuk vs keluar per bulan</h2>
+        <button id="tblToggle" class="link">Tabel</button>
+      </div>
+      <div class="legend"><span><i class="sw s1"></i>Masuk</span><span><i class="sw s2"></i>Keluar</span></div>
+      <div id="chart" class="chart"></div>
+      <div id="chartTbl" hidden></div>
+      <div id="tip" class="tip" hidden></div>
+    </div>
+
+    <div class="card">
+      <div class="cardhead"><h2 id="katJudul">Rekap per kategori</h2>
+        <div class="seg" role="tablist" id="jenisSeg">
+          <button data-jenis="keluar" class="on" role="tab">Keluar</button>
+          <button data-jenis="masuk" role="tab">Masuk</button>
+        </div>
+      </div>
+      <nav id="periodeChips" class="chips small-chips" aria-label="Pilih periode rekap"></nav>
+      <p id="katInfo" class="muted small"></p>
+      <div id="kat"></div>
+    </div>
+
+    <div class="card">
+      <h2>Saldo per wallet</h2>
+      <div id="wallet"></div>
+    </div>
+
+    <div class="card">
+      <h2>Transaksi terakhir</h2>
+      <div id="akhir"></div>
+    </div>
+
+    <p class="foot"><button id="reset" class="link">Ganti link</button></p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
