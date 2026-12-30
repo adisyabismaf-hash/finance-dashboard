@@ -375,6 +375,7 @@
     if (akhir && h.length > 1) { hi.textContent = 'P&L hari ini ' + bertanda(akhir.pnl); hi.className = 'small ' + kelasTanda(akhir.pnl); }
     else { hi.textContent = 'Kalender mulai terisi dari hari ini, satu kotak per hari.'; hi.className = 'small muted'; }
     $('asetRupiah').textContent = rp(n.rupiah); $('asetLain').textContent = rp(n.lain);
+    $('asetUtangBox').hidden = !n.utang; $('asetUtang').textContent = n.utang ? '−' + rp(Math.abs(n.utang)) : '';
     renderKomposisi();
     renderAsetBulan(animasi ? '' : null);
   }
@@ -382,6 +383,7 @@
   function renderKomposisi() {
     var n = asetData().sekarang, box = $('komposisi'); box.innerHTML = '';
     var rows = [{ nama: 'Rupiah di rekening', sub: 'Mandiri, BCA, Indodax (Rupiah)', nilai: n.rupiah }].concat(n.item.map(function (it) {
+      if (it.utang) return { nama: 'Tagihan kartu kredit · ' + it.platform.replace(/\s*\(tagihan\)/i, ''), sub: 'Utang, bertambah dari email belanja kartu', nilai: it.nilai };
       return { nama: it.aset + ' · ' + it.platform, sub: (Math.abs(it.jumlah) >= 1 ? it.jumlah.toLocaleString('id-ID', { maximumFractionDigits: 2 }) : it.jumlah.toLocaleString('id-ID', { maximumFractionDigits: 8 })) + ' ' + it.aset + (it.harga ? ' × ' + rp(it.harga) : ''), nilai: it.nilai };
     }));
     var maks = Math.max.apply(null, rows.map(function (r) { return Math.abs(r.nilai || 0); }).concat([1]));

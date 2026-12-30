@@ -51,7 +51,7 @@
 
     <button id="asetCard" class="card asetcard press" type="button" aria-label="Buka pertumbuhan aset" hidden>
       <div>
-        <p class="muted small">Total aset (rekening + kripto &amp; DeFi)</p>
+        <p class="muted small">Total aset bersih (rekening + kripto &amp; DeFi − utang)</p>
         <p id="asetTotalMini" class="mid big2"></p>
         <p id="asetPnlMini" class="small"></p>
       </div>
@@ -132,10 +132,10 @@
     </header>
 
     <div class="card hero">
-      <p class="muted small">Total aset sekarang</p>
+      <p class="muted small">Total aset bersih sekarang</p>
       <p id="asetTotal" class="big"></p>
       <p id="asetHariIni" class="small"></p>
-      <div class="split"><span><i class="sw s1"></i>Rekening <b id="asetRupiah"></b></span><span><i class="sw s2"></i>Kripto &amp; DeFi <b id="asetLain"></b></span></div>
+      <div class="split"><span><i class="sw s1"></i>Rekening <b id="asetRupiah"></b></span><span><i class="sw s2"></i>Kripto &amp; DeFi <b id="asetLain"></b></span><span id="asetUtangBox" hidden><i class="sw sr"></i>Kartu kredit <b id="asetUtang"></b></span></div>
     </div>
 
     <div class="monthnav">
